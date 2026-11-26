@@ -19,8 +19,9 @@ function draw() {
     n.action();
   }
   for(l of westbound){
-    
+    l.action();
   }
+
 }
 
 function drawRoad() {
@@ -36,11 +37,14 @@ function drawRoad() {
 
 function mousePressed() {
 
-  if (mouseButton.left) {
-    console.log("east");
-    eastbound.push(new Car(0, random(height /2, height +260)));
-    westbound.push(new Car(0, random(height /2 - 250, height - 740)));
+  if (mouseButton.left && keyIsPressed && keyCode === 16) {
+    print("lol");
+    westbound.push(new Car(100, random(height *0.2, height * 0.4), 0));
   }
+  else if(mouseButton.left){
+    eastbound.push(new Car(0, random(height /2, height +260), 1));
+  }
+
 
   if (mouseButton.center) {
     eastbound.pop();
@@ -51,22 +55,21 @@ function mousePressed() {
 
 class Car {
 
-  constructor(x, y) {
+  constructor(x, y, direction) {
     this.x = x; this.y = y;
     // this.cWidth = 20; this.cHeight = 5;
     // this.tWidth = 30; this.tHeight = 20;
     this.c = color(random(255), random(255), random(255));
 
-    this.xTime = 0; this.xSpeed = 0.5;
+    this.xTime = 0; this.xSpeed = 10;
     this.timeShift = 1; this.maxSpeed = 1;
 
-    this.direction = 0;
+    this.direction = direction;
     this.type = round(random(0,1));
   }
 
   display() {
     
-
     if (this.type === 0) {
       fill(255);
       rect(this.x + 10, this.y - 10, 35, 20);
@@ -77,10 +80,10 @@ class Car {
 
     }
     if (this.type === 1) {
-      rect(this.y + 10, this.y - 10, 35, 20);
-      rect(this.y + 105, this.y - 10, 35, 20);
-      rect(this.y + 10, this.y + 50, 35, 20);
-      rect(this.y + 105, this.y + 50, 35, 20);
+      rect(this.x + 10, this.y - 10, 35, 20);
+      rect(this.x + 105, this.y - 10, 35, 20);
+      rect(this.x + 10, this.y + 50, 35, 20);
+      rect(this.x + 105, this.y + 50, 35, 20);
       rect(this.x, this.y, 150, 60);
     }
 
@@ -89,10 +92,16 @@ class Car {
   move() {
     if (this.direction === 0) {
       this.x += this.xSpeed;
+      if(this.x > width){
+        this.x = 0;
+      }
     }
 
     if (this.direction === 1) {
       this.x -= this.xSpeed;
+      if(this.x < 0){
+        this.x = width;
+      }
     }
   }
 
