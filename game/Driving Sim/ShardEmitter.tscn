@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bngfpm4brv86v"]
+
+[ext_resource type="Script" uid="uid://fncnc3gffw7u" path="res://shard_emitter.gd" id="1_io81q"]
+
+[node name="ShardEmitter" type="Node2D" unique_id=1181545636]
+script = ExtResource("1_io81q")
+
+[node name="DeleteTimer" type="Timer" parent="." unique_id=969128101]

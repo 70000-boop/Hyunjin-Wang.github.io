@@ -22,7 +22,7 @@ function setup() {
   for(let x = 0; x < rows; x++){
     let addrandom;
     for(let y = 0; y < cols; y++){
-      addrandom(val);
+      
     }
   }
 }

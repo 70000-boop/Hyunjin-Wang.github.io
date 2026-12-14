@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dryfawvuu52j1"]
+
+[ext_resource type="Script" uid="uid://c77fvumgadst" path="res://car.gd" id="1_7822p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1sduu"]
+
+[sub_resource type="Gradient" id="Gradient_uoj53"]
+offsets = PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1sduu"]
+gradient = SubResource("Gradient_uoj53")
+width = 18
+height = 18
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Car" type="CharacterBody2D" unique_id=2059803712]
+script = ExtResource("1_7822p")
+speed = 200
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=51713605]
+shape = SubResource("CircleShape2D_1sduu")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1190666663]
+texture_filter = 1
+scale = Vector2(1.25, 1.1875)
+texture = SubResource("GradientTexture2D_1sduu")
