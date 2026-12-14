@@ -1,9 +1,6 @@
 // Nov / 16 / 2026 
 // Hyunjin Wang
 // Date
-//
-// Extra for Experts:
-// - describe what you did to take this project "above and beyond"
 
 let chip, race, nuit, hand;
 
@@ -16,18 +13,35 @@ async function loadAssets() {
 
 async function setup() {
   await loadAssets();
-  createCanvas(chip.width, chip.height);
+  // createCanvas(chip.width, chip.height);
+  // createCanvas(race.width, race.height);
+  // createCanvas(nuit.width, nuit.height);
+  createCanvas(hand.width, hand.height);
 }
 
 function draw() {
   background(220);
-  image(chip, 0, 0);
+  // image(chip, 0, 0);
+  // loadPixels();
+  // winner();
+  // updatePixels();
+
+  // image(race, 0, 0);
+  // loadPixels();
+  // rightHalf();
+  // updatePixels();
+
+  // image(nuit, 0, 0);
+  // loadPixels();
+  // avgInt();
+  // updatePixels();
+
+  image(hand, 0, 0);
   loadPixels();
-  winner();
+  handM();
   updatePixels();
-  
- 
 }
+
 
 function winner() {
 
@@ -36,13 +50,13 @@ function winner() {
       let r = getRed(x, y);
       let g = getGreen(x, y);
       let b = getBlue(x, y);
-      
+
       if (b > g && b > r) {
         r = 0;
         g = 0;
         b = 255;
       }
-      else if (r >= b && r >= g ) {
+      else if (r >= b && r >= g) {
         r = 255;
         g = 0;
         b = 0;
@@ -56,7 +70,51 @@ function winner() {
       setPixel(x, y, r, g, b);
     }
   }
-  
+
+}
+
+function rightHalf() {
+  for (let x = width / 2; x < width; x++) {
+    for (let y = 0; y < height; y++) {
+      let r = getRed(x, y);
+      let g = getGreen(x, y);
+      let b = getBlue(x, y);
+      g = 0;
+      setPixel(x, y, r, g, b);
+    }
+  }
+}
+
+// function avgInt() {
+//   for (let x = 0; x < width; x++) {
+//     for (let y = 0; y < height; y++) {
+//       let r = getRed(x, y);
+//       let g = getGreen(x, y);
+//       let b = getBlue(x, y);
+//       let avg = getAvg(x,y);
+//       setPixel(x,y,avg,avg,avg);
+//     }
+//   }
+// }
+
+function handM() {
+  for (let x = 0; x < width/2; x++) {
+    for (let y = 0; y < height; y++) {
+      let leftX = width-1-x;
+      setPixel(leftX, y, r, g, b);
+    }
+  }
+}
+
+
+
+function getAvg(x, y) {
+  let index = (y * width + x) * 4;
+  let r = pixels[index];
+  let g = pixels[index + 1];
+  let b = pixels[index + 255];
+  return int(r + g + b) / 3;
+
 }
 
 function getRed(x, y) {
