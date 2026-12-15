@@ -15,8 +15,9 @@ async function setup() {
   await loadAssets();
   // createCanvas(chip.width, chip.height);
   // createCanvas(race.width, race.height);
-  // createCanvas(nuit.width, nuit.height);
-  createCanvas(hand.width, hand.height);
+  createCanvas(nuit.width, nuit.height);
+  // createCanvas(hand.width, hand.height);
+  pixelDensity(1);
 }
 
 function draw() {
@@ -31,15 +32,16 @@ function draw() {
   // rightHalf();
   // updatePixels();
 
-  // image(nuit, 0, 0);
+  image(nuit, 0, 0);
+  loadPixels();
+  avgInt();
+  updatePixels();
+
+  // image(hand, 0, 0);
   // loadPixels();
-  // avgInt();
+  // handM();
   // updatePixels();
 
-  image(hand, 0, 0);
-  loadPixels();
-  handM();
-  updatePixels();
 }
 
 
@@ -85,27 +87,63 @@ function rightHalf() {
   }
 }
 
-// function avgInt() {
-//   for (let x = 0; x < width; x++) {
-//     for (let y = 0; y < height; y++) {
-//       let r = getRed(x, y);
-//       let g = getGreen(x, y);
-//       let b = getBlue(x, y);
-//       let avg = getAvg(x,y);
-//       setPixel(x,y,avg,avg,avg);
-//     }
-//   }
-// }
-
-function handM() {
-  for (let x = 0; x < width/2; x++) {
+function avgInt() {
+  for (let x = 0; x < width; x++) {
     for (let y = 0; y < height; y++) {
-      let leftX = width-1-x;
-      setPixel(leftX, y, r, g, b);
+      let avg = getAvg(x,y);
+      let r = getRed(x, y);
+      let g = getGreen(x, y);
+      let b = getBlue(x, y);
+      
+      if(avg >= 205 && avg <= 255){
+        r = 170; g = 230; b = 220;
+      }
+      else if(avg >= 155 && avg <= 204){
+        r = 105;
+        g = 150;
+        b = 210;
+      }
+      else if(avg >= 105 && avg <= 154){
+        r = 120;
+        g = 180;
+        b = 60;
+      }
+      else if(avg >= 55 && avg <= 104){
+        r = 130;
+        g = 30;
+        b = 130;
+      }
+      else if(avg >= 0 && avg <= 54){
+        r = 90;
+        g = 10;
+        b = 50;
+      }
+      setPixel(x,y,r,g,b);
     }
   }
 }
 
+function handM() {
+  for (let x = width / 2; x < width; x++) {
+    for (let y = 0; y < height; y++) {
+      let r = getRed(x, y);
+      let g = getGreen(x, y);
+      let b = getBlue(x, y);
+      setPixel(width - x, y, r, g, b);
+    }
+  }
+}
+
+function fourB() {
+  for (let x = 0; x < width; x++) {
+    for (let y = 0; y < height; y++) {
+      let r = getRed(x, y);
+      let g = getGreen(x, y);
+      let b = getBlue(x, y);
+      setPixel(x, y, r, g, b);
+    } 
+  }
+}
 
 
 function getAvg(x, y) {
